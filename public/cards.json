@@ -1,0 +1,457 @@
+[
+  {
+    "id": 1,
+    "name": "Pokermon #001",
+    "image": "/cards/card1.png",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 2,
+    "name": "Pokermon #002",
+    "image": "/cards/card2.png",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 3,
+    "name": "Pokermon #003",
+    "image": "/cards/card3.png",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 4,
+    "name": "Pokermon #004",
+    "image": "/cards/IMG_0031.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 5,
+    "name": "Pokermon #005",
+    "image": "/cards/IMG_0046.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 6,
+    "name": "Pokermon #006",
+    "image": "/cards/IMG_0091.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 7,
+    "name": "Pokermon #007",
+    "image": "/cards/IMG_0094.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 8,
+    "name": "Pokermon #008",
+    "image": "/cards/IMG_0097.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 9,
+    "name": "Pokermon #009",
+    "image": "/cards/IMG_0143.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 10,
+    "name": "Pokermon #010",
+    "image": "/cards/IMG_1661.JPG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 11,
+    "name": "Pokermon #011",
+    "image": "/cards/IMG_1710.JPG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 12,
+    "name": "Pokermon #012",
+    "image": "/cards/IMG_1739.JPG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 13,
+    "name": "Pokermon #013",
+    "image": "/cards/IMG_1948.JPG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 14,
+    "name": "Pokermon #014",
+    "image": "/cards/IMG_1949.JPG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 15,
+    "name": "Pokermon #015",
+    "image": "/cards/IMG_1950.JPG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 16,
+    "name": "Pokermon #016",
+    "image": "/cards/IMG_1951.JPG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 17,
+    "name": "Pokermon #017",
+    "image": "/cards/IMG_1952.JPG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 18,
+    "name": "Pokermon #018",
+    "image": "/cards/IMG_1953.JPG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 19,
+    "name": "Pokermon #019",
+    "image": "/cards/IMG_1954.JPG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 20,
+    "name": "Pokermon #020",
+    "image": "/cards/IMG_8762.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 21,
+    "name": "Pokermon #021",
+    "image": "/cards/IMG_8768.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 22,
+    "name": "Pokermon #022",
+    "image": "/cards/IMG_8783.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 23,
+    "name": "Pokermon #023",
+    "image": "/cards/IMG_8785.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 24,
+    "name": "Pokermon #024",
+    "image": "/cards/IMG_8790.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 25,
+    "name": "Pokermon #025",
+    "image": "/cards/IMG_8845.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 26,
+    "name": "Pokermon #026",
+    "image": "/cards/IMG_8862.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 27,
+    "name": "Pokermon #027",
+    "image": "/cards/IMG_8868.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 28,
+    "name": "Pokermon #028",
+    "image": "/cards/IMG_8873.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 29,
+    "name": "Pokermon #029",
+    "image": "/cards/IMG_8886.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 30,
+    "name": "Pokermon #030",
+    "image": "/cards/IMG_8891.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 31,
+    "name": "Pokermon #031",
+    "image": "/cards/IMG_8893.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 32,
+    "name": "Pokermon #032",
+    "image": "/cards/IMG_8895.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 33,
+    "name": "Pokermon #033",
+    "image": "/cards/IMG_8912.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 34,
+    "name": "Pokermon #034",
+    "image": "/cards/IMG_8999.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 35,
+    "name": "Pokermon #035",
+    "image": "/cards/IMG_9002.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 36,
+    "name": "Pokermon #036",
+    "image": "/cards/IMG_9015.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 37,
+    "name": "Pokermon #037",
+    "image": "/cards/IMG_9024.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 38,
+    "name": "Pokermon #038",
+    "image": "/cards/IMG_9228.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 39,
+    "name": "Pokermon #039",
+    "image": "/cards/IMG_9235.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 40,
+    "name": "Pokermon #040",
+    "image": "/cards/IMG_9236.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 41,
+    "name": "Pokermon #041",
+    "image": "/cards/IMG_9238.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 42,
+    "name": "Pokermon #042",
+    "image": "/cards/IMG_9243.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 43,
+    "name": "Pokermon #043",
+    "image": "/cards/IMG_9247.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 44,
+    "name": "Pokermon #044",
+    "image": "/cards/IMG_9250.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 45,
+    "name": "Pokermon #045",
+    "image": "/cards/IMG_9271.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 46,
+    "name": "Pokermon #046",
+    "image": "/cards/IMG_9272.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 47,
+    "name": "Pokermon #047",
+    "image": "/cards/IMG_9314.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 48,
+    "name": "Pokermon #048",
+    "image": "/cards/IMG_9328.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 49,
+    "name": "Pokermon #049",
+    "image": "/cards/IMG_9341.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 50,
+    "name": "Pokermon #050",
+    "image": "/cards/IMG_9352.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 51,
+    "name": "Pokermon #051",
+    "image": "/cards/IMG_9400.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 52,
+    "name": "Pokermon #052",
+    "image": "/cards/IMG_9426.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 53,
+    "name": "Pokermon #053",
+    "image": "/cards/IMG_9428.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 54,
+    "name": "Pokermon #054",
+    "image": "/cards/IMG_9861.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 55,
+    "name": "Pokermon #055",
+    "image": "/cards/IMG_9862.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 56,
+    "name": "Pokermon #056",
+    "image": "/cards/IMG_9865.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 57,
+    "name": "Pokermon #057",
+    "image": "/cards/IMG_9919.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 58,
+    "name": "Pokermon #058",
+    "image": "/cards/IMG_9968.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 59,
+    "name": "Pokermon #059",
+    "image": "/cards/IMG_9970.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 60,
+    "name": "Pokermon #060",
+    "image": "/cards/IMG_9972.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 61,
+    "name": "Pokermon #061",
+    "image": "/cards/IMG_9973.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 62,
+    "name": "Pokermon #062",
+    "image": "/cards/IMG_9976.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 63,
+    "name": "Pokermon #063",
+    "image": "/cards/IMG_9979.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 64,
+    "name": "Pokermon #064",
+    "image": "/cards/IMG_9983.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  },
+  {
+    "id": 65,
+    "name": "Pokermon #065",
+    "image": "/cards/IMG_9986.PNG",
+    "rarity": "Unassigned",
+    "summary": ""
+  }
+]
