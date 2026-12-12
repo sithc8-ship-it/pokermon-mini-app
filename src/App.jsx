@@ -3,6 +3,7 @@ import { supabase } from "./supabaseClient";
 import "./App.css";
 import BattleEditor, { getBattleForm } from "./BattleEditor";
 const CARDS_PER_PAGE = 12;
+import TrainerProfile from "./TrainerProfile";
 
 function BoltIcon({ className = "", gradientId = "bolt-grad" }) {
   return (
@@ -47,6 +48,7 @@ function App() {
   const [savingCard, setSavingCard] = useState(false);
   const [formError, setFormError] = useState("");
 const [battleForm, setBattleForm] = useState(getBattleForm());
+const [activeTab, setActiveTab] = useState("gallery");
   const [manageMode, setManageMode] = useState(false);
   const [draggedId, setDraggedId] = useState(null);
   const [savingOrder, setSavingOrder] = useState(false);
@@ -571,8 +573,31 @@ const payload = {
           </div>
         )}
       </header>
+<nav className="pokermon-tabs">
+  <button
+    type="button"
+    className={activeTab === "gallery" ? "active" : ""}
+    onClick={() => setActiveTab("gallery")}
+  >
+    🎴 Gallery
+  </button>
 
-      <main>
+  <button
+    type="button"
+    className={activeTab === "profile" ? "active" : ""}
+    onClick={() => {
+      setManageMode(false);
+      setActiveTab("profile");
+    }}
+  >
+    ⚡ My Profile
+  </button>
+</nav>
+      {activeTab === "profile" && !manageMode && (
+  <TrainerProfile />
+)}
+
+<main hidden={activeTab === "profile" && !manageMode}>
         <section className="intro">
           <h1>Collect. Degen.</h1>
           <p>A collection of legendary Pokermon.</p>
