@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { supabase } from "./supabaseClient";
 import "./App.css";
-
+import BattleEditor, { getBattleForm } from "./BattleEditor";
 const CARDS_PER_PAGE = 12;
 
 function BoltIcon({ className = "", gradientId = "bolt-grad" }) {
@@ -46,7 +46,7 @@ function App() {
   const [imageFile, setImageFile] = useState(null);
   const [savingCard, setSavingCard] = useState(false);
   const [formError, setFormError] = useState("");
-
+const [battleForm, setBattleForm] = useState(getBattleForm());
   const [manageMode, setManageMode] = useState(false);
   const [draggedId, setDraggedId] = useState(null);
   const [savingOrder, setSavingOrder] = useState(false);
@@ -204,6 +204,7 @@ function App() {
     setManageMode(false);
   }
   function openAddModal() {
+    setBattleForm(getBattleForm());
     setEditingCard(null);
     setFormName("");
     setFormRarity("Unassigned");
@@ -216,6 +217,7 @@ function App() {
   }
 
   function openEditModal(e, card) {
+    setBattleForm(getBattleForm(card));
     e.stopPropagation();
     setEditingCard(card);
     setFormName(card.name || "");
@@ -266,14 +268,48 @@ function App() {
         throw new Error("Please upload an image or enter its URL.");
       }
 
-      const payload = {
-        name: formName.trim(),
-        rarity: formRarity.trim() || "Unassigned",
-        summary: formSummary.trim(),
-        aliases: formAliases.trim(),
-        image: finalImageUrl.trim(),
-      };
+ if (battleForm.battle_enabled) {
+  if (
+    !Number.isInteger(battleForm.max_hp) ||
+    battleForm.max_hp < 1
+  ) {
+    throw new Error("Enter valid maximum HP.");
+  }
 
+  if (battleForm.battle_moves.length === 0) {
+    throw new Error("Add at least one battle move.");
+  }
+
+  for (const move of battleForm.battle_moves) {
+    if (!move.name?.trim()) {
+      throw new Error("Every battle move needs a name.");
+    }
+
+    if (
+      !Number.isInteger(move.damage) ||
+      move.damage < 0 ||
+      !Number.isInteger(move.energy) ||
+      move.energy < 0 ||
+      move.energy > 5 ||
+      !Number.isInteger(move.cooldown) ||
+      move.cooldown < 0
+    ) {
+      throw new Error("Invalid battle move stats.");
+    }
+  }
+}
+
+const payload = {
+  name: formName.trim(),
+  rarity: formRarity.trim() || "Unassigned",
+  summary: formSummary.trim(),
+  aliases: formAliases.trim(),
+  image: finalImageUrl.trim(),
+  ...battleForm,
+  max_hp: battleForm.max_hp || null,
+  weakness: battleForm.weakness || null,
+  weakness_multiplier: battleForm.weakness_multiplier || 1.5,
+};
       if (editingCard) {
         const { data, error } = await supabase
           .from("cards")
@@ -995,7 +1031,10 @@ function App() {
                   onChange={(e) => setFormSummary(e.target.value)}
                 />
               </div>
-
+<BattleEditor
+  value={battleForm}
+  onChange={setBattleForm}
+/>
               {formError && (
                 <p className="form-error">{formError}</p>
               )}
