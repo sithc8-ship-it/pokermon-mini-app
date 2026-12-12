@@ -499,4 +499,39 @@ footer {
   border: 1px solid #00bfff;
   border-radius: 10px;
   background: rgba(0, 180, 255, 0.08);
+}.pokermon-tabs {
+  display: flex;
+  gap: 12px;
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 0 16px;
+}
+
+.pokermon-tabs button {
+  flex: 1;
+  padding: 14px 10px;
+  border: 1px solid #9333ea;
+  border-radius: 12px;
+  background: #21132e;
+  color: #c4b5fd;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.pokermon-tabs button.active {
+  background: linear-gradient(135deg, #7e22ce, #be185d);
+  color: #ffffff;
+  border-color: #e879f9;
+  box-shadow: 0 0 18px #d946ef55;
+}
+
+.pokermon-tabs button:hover {
+  border-color: #22d3ee;
+  color: #ffffff;
+}
+
+main[hidden] {
+  display: none !important;
 }
