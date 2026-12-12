@@ -4,17 +4,11 @@ import "./App.css";
 
 const CARDS_PER_PAGE = 12;
 
-function BoltIcon({ className = "", gradientId = "pokermon-bolt-grad" }) {
+function BoltIcon({ className = "", gradientId = "bolt-grad" }) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 28 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
+    <svg className={className} viewBox="0 0 28 32" fill="none" aria-hidden="true">
       <defs>
-        <linearGradient id={gradientId} x1="2" y1="3" x2="25" y2="29" gradientUnits="userSpaceOnUse">
+        <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#c026ff" />
           <stop offset="55%" stopColor="#8b5cf6" />
           <stop offset="100%" stopColor="#38bdf8" />
@@ -23,20 +17,18 @@ function BoltIcon({ className = "", gradientId = "pokermon-bolt-grad" }) {
       <path
         d="M11.5 2H23.5L15.2 12.2H24.5L9.2 30L12.6 17.8H4.5L11.5 2Z"
         fill={`url(#${gradientId})`}
-        strokeLinejoin="round"
       />
     </svg>
   );
 }
 
 function App() {
+  const [cards, setCards] = useState([]);
+  const [loadingCards, setLoadingCards] = useState(true);
   const [search, setSearch] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedCard, setSelectedCard] = useState(null);
-  const [cards, setCards] = useState([]);
-  const [loadingCards, setLoadingCards] = useState(true);
 
-  // Admin auth & management states
   const [session, setSession] = useState(null);
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [email, setEmail] = useState("");
@@ -44,78 +36,40 @@ function App() {
   const [authError, setAuthError] = useState("");
   const [authLoading, setAuthLoading] = useState(false);
 
-  // Add / Edit form states
   const [showFormModal, setShowFormModal] = useState(false);
   const [editingCard, setEditingCard] = useState(null);
   const [formName, setFormName] = useState("");
   const [formRarity, setFormRarity] = useState("Unassigned");
   const [formSummary, setFormSummary] = useState("");
-  const [formImage, setFormImage] = useState("/cards/");
+  const [formAliases, setFormAliases] = useState("");
+  const [formImage, setFormImage] = useState("");
   const [imageFile, setImageFile] = useState(null);
   const [savingCard, setSavingCard] = useState(false);
   const [formError, setFormError] = useState("");
 
+  const [manageMode, setManageMode] = useState(false);
+  const [draggedId, setDraggedId] = useState(null);
+  const [savingOrder, setSavingOrder] = useState(false);
+  const [manageError, setManageError] = useState("");
+
   async function loadCards() {
     setLoadingCards(true);
+
     const { data, error } = await supabase
       .from("cards")
       .select("*")
+      .order("sort_order", { ascending: true, nullsFirst: false })
       .order("id", { ascending: true });
 
     if (error) {
-      console.error("Error loading cards from Supabase:", error);
+      console.error(error);
+      setManageError(error.message);
     } else {
       setCards(data || []);
     }
+
     setLoadingCards(false);
   }
-
-  // Initialize Telegram Mini App SDK
-  useEffect(() => {
-    const tg = window.Telegram?.WebApp;
-    if (!tg) return;
-
-    tg.ready();
-    tg.expand();
-
-    try {
-      tg.setHeaderColor("#100b19");
-      tg.setBackgroundColor("#100b19");
-    } catch (err) {
-      console.warn("Telegram theme color update skipped:", err);
-    }
-  }, []);
-
-  // Sync Telegram native BackButton with open modals
-  useEffect(() => {
-    const tg = window.Telegram?.WebApp;
-    const backButton = tg?.BackButton;
-    if (!backButton) return;
-
-    const hasOpenModal = Boolean(selectedCard || showLoginModal || showFormModal);
-
-    function handleBack() {
-      if (showFormModal) {
-        setShowFormModal(false);
-      } else if (showLoginModal) {
-        setShowLoginModal(false);
-      } else if (selectedCard) {
-        setSelectedCard(null);
-      }
-    }
-
-    if (hasOpenModal) {
-      backButton.show();
-      backButton.onClick(handleBack);
-    } else {
-      backButton.hide();
-    }
-
-    return () => {
-      backButton.offClick(handleBack);
-      backButton.hide();
-    };
-  }, [selectedCard, showLoginModal, showFormModal]);
 
   useEffect(() => {
     loadCards();
@@ -128,21 +82,71 @@ function App() {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       setSession(nextSession ?? null);
+
+      if (!nextSession) {
+        setManageMode(false);
+        setShowFormModal(false);
+      }
     });
 
     return () => subscription.unsubscribe();
   }, []);
 
   useEffect(() => {
+    const tg = window.Telegram?.WebApp;
+    if (!tg) return;
+
+    tg.ready();
+    tg.expand();
+
+    try {
+      tg.setHeaderColor("#100b19");
+      tg.setBackgroundColor("#100b19");
+    } catch (err) {
+      console.warn(err);
+    }
+  }, []);
+
+  useEffect(() => {
+    const backButton = window.Telegram?.WebApp?.BackButton;
+    if (!backButton) return;
+
+    function handleBack() {
+      if (showFormModal) {
+        setShowFormModal(false);
+      } else if (showLoginModal) {
+        setShowLoginModal(false);
+      } else if (selectedCard) {
+        setSelectedCard(null);
+      } else if (manageMode) {
+        setManageMode(false);
+      }
+    }
+
+    if (showFormModal || showLoginModal || selectedCard || manageMode) {
+      backButton.show();
+      backButton.onClick(handleBack);
+    } else {
+      backButton.hide();
+    }
+
+    return () => {
+      backButton.offClick(handleBack);
+      backButton.hide();
+    };
+  }, [showFormModal, showLoginModal, selectedCard, manageMode]);
+
+  useEffect(() => {
     function handleKeyDown(e) {
       if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
         e.preventDefault();
-        if (!session) {
-          setShowLoginModal(true);
-        }
+        if (!session) setShowLoginModal(true);
+        else setManageMode((prev) => !prev);
       }
     }
+
     window.addEventListener("keydown", handleKeyDown);
+
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [session]);
 
@@ -150,9 +154,14 @@ function App() {
     card.name.toLowerCase().includes(search.toLowerCase())
   );
 
-  const totalPages = Math.max(1, Math.ceil(filteredCards.length / CARDS_PER_PAGE));
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredCards.length / CARDS_PER_PAGE)
+  );
+
   const safePage = Math.min(currentPage, totalPages);
   const startIndex = (safePage - 1) * CARDS_PER_PAGE;
+
   const paginatedCards = filteredCards.slice(
     startIndex,
     startIndex + CARDS_PER_PAGE
@@ -164,8 +173,7 @@ function App() {
   }
 
   function goToPage(page) {
-    const clamped = Math.max(1, Math.min(page, totalPages));
-    setCurrentPage(clamped);
+    setCurrentPage(Math.max(1, Math.min(page, totalPages)));
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -180,6 +188,7 @@ function App() {
     });
 
     setAuthLoading(false);
+
     if (error) {
       setAuthError(error.message);
       return;
@@ -192,14 +201,15 @@ function App() {
 
   async function handleLogout() {
     await supabase.auth.signOut();
+    setManageMode(false);
   }
-
   function openAddModal() {
     setEditingCard(null);
     setFormName("");
     setFormRarity("Unassigned");
     setFormSummary("");
-    setFormImage("/cards/");
+    setFormAliases("");
+    setFormImage("");
     setImageFile(null);
     setFormError("");
     setShowFormModal(true);
@@ -211,6 +221,7 @@ function App() {
     setFormName(card.name || "");
     setFormRarity(card.rarity || "Unassigned");
     setFormSummary(card.summary || "");
+    setFormAliases(card.aliases || "");
     setFormImage(card.image || "");
     setImageFile(null);
     setFormError("");
@@ -223,42 +234,43 @@ function App() {
     const ext = imageFile.name.split(".").pop() || "png";
     const safeName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
 
-    const { error: uploadError } = await supabase.storage
+    const { error } = await supabase.storage
       .from("card-images")
       .upload(safeName, imageFile, { upsert: false });
 
-    if (uploadError) {
-      throw new Error(`Image upload failed: ${uploadError.message}`);
-    }
+    if (error) throw new Error(error.message);
 
-    const { data: publicUrlData } = supabase.storage
+    const { data } = supabase.storage
       .from("card-images")
       .getPublicUrl(safeName);
 
-    return publicUrlData.publicUrl;
+    return data.publicUrl;
   }
 
   async function handleSaveCard(e) {
     e.preventDefault();
+
+    if (!session || savingCard || savingOrder) return;
+
     setFormError("");
-
-    if (!formName.trim()) {
-      setFormError("Card name is required.");
-      return;
-    }
-
     setSavingCard(true);
+
     try {
+      if (!formName.trim()) {
+        throw new Error("Card name is required.");
+      }
+
       const finalImageUrl = await uploadCardImageIfSelected();
 
       if (!finalImageUrl.trim()) {
-        throw new Error("Image path or uploaded file is required.");
+        throw new Error("Please upload an image or enter its URL.");
       }
 
       const payload = {
         name: formName.trim(),
         rarity: formRarity.trim() || "Unassigned",
         summary: formSummary.trim(),
+        aliases: formAliases.trim(),
         image: finalImageUrl.trim(),
       };
 
@@ -270,19 +282,33 @@ function App() {
           .select()
           .single();
 
-        if (error) throw new Error(error.message);
+        if (error) throw error;
 
         setCards((prev) =>
-          prev.map((item) => (item.id === editingCard.id ? data : item))
+          prev.map((card) =>
+            card.id === editingCard.id ? data : card
+          )
+        );
+
+        setSelectedCard((prev) =>
+          prev?.id === editingCard.id ? data : prev
         );
       } else {
+        const highestPosition = Math.max(
+          0,
+          ...cards.map((card) => Number(card.sort_order) || 0)
+        );
+
         const { data, error } = await supabase
           .from("cards")
-          .insert(payload)
+          .insert({
+            ...payload,
+            sort_order: highestPosition + 1,
+          })
           .select()
           .single();
 
-        if (error) throw new Error(error.message);
+        if (error) throw error;
 
         setCards((prev) => [...prev, data]);
       }
@@ -295,30 +321,216 @@ function App() {
     }
   }
 
+  async function handleDeleteCard(card) {
+    if (!session || savingOrder || savingCard) return;
+
+    const confirmed = window.confirm(
+      `Are you sure you want to delete ${card.name}?`
+    );
+
+    if (!confirmed) return;
+
+    setManageError("");
+    setSavingOrder(true);
+
+    try {
+      const { error } = await supabase
+        .from("cards")
+        .delete()
+        .eq("id", card.id)
+        .select("id")
+        .single();
+
+      if (error) throw error;
+
+      setCards((prev) =>
+        prev.filter((item) => item.id !== card.id)
+      );
+
+      setSelectedCard((prev) =>
+        prev?.id === card.id ? null : prev
+      );
+    } catch (err) {
+      setManageError(err.message || "Could not delete card.");
+    } finally {
+      setSavingOrder(false);
+    }
+  }
+
+  async function saveCardOrder(nextCards) {
+    if (!session || savingOrder || savingCard) return;
+
+    setSavingOrder(true);
+    setManageError("");
+
+    try {
+      const { error } = await supabase.rpc(
+        "reorder_pokermon",
+        {
+          ordered_ids: nextCards.map((card) =>
+            String(card.id)
+          ),
+        }
+      );
+
+      if (error) throw error;
+
+      setCards(
+        nextCards.map((card, index) => ({
+          ...card,
+          sort_order: index + 1,
+        }))
+      );
+    } catch (err) {
+      await loadCards();
+      setManageError(err.message || "Could not save card order.");
+    } finally {
+      setSavingOrder(false);
+    }
+  }
+
+  function moveCard(cardId, direction) {
+    const index = cards.findIndex(
+      (card) => card.id === cardId
+    );
+
+    const newIndex = index + direction;
+
+    if (
+      index < 0 ||
+      newIndex < 0 ||
+      newIndex >= cards.length
+    ) return;
+
+    const nextCards = [...cards];
+    const [movedCard] = nextCards.splice(index, 1);
+
+    nextCards.splice(newIndex, 0, movedCard);
+
+    saveCardOrder(nextCards);
+  }
+
+  function moveToPosition(cardId) {
+    if (savingOrder || savingCard) return;
+
+    const currentIndex = cards.findIndex(
+      (card) => card.id === cardId
+    );
+
+    if (currentIndex < 0) return;
+
+    const answer = window.prompt(
+      `Move card to position (1-${cards.length}):`,
+      String(currentIndex + 1)
+    );
+
+    if (answer === null || !answer.trim()) return;
+
+    const position = Number(answer);
+
+    if (
+      !Number.isInteger(position) ||
+      position < 1 ||
+      position > cards.length
+    ) {
+      setManageError("Please enter a valid card position.");
+      return;
+    }
+
+    if (position === currentIndex + 1) return;
+
+    const nextCards = [...cards];
+    const [movedCard] = nextCards.splice(currentIndex, 1);
+
+    nextCards.splice(position - 1, 0, movedCard);
+
+    saveCardOrder(nextCards);
+  }
+
+  function handleDragStart(e, cardId) {
+    if (!session || savingOrder || savingCard) {
+      e.preventDefault();
+      return;
+    }
+
+    setDraggedId(cardId);
+    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.setData("text/plain", String(cardId));
+  }
+
+  function handleDrop(e, targetId) {
+    e.preventDefault();
+
+    const sourceId =
+      e.dataTransfer.getData("text/plain") ||
+      String(draggedId ?? "");
+
+    setDraggedId(null);
+
+    if (
+      !session ||
+      savingOrder ||
+      savingCard ||
+      !sourceId ||
+      sourceId === String(targetId)
+    ) return;
+
+    const fromIndex = cards.findIndex(
+      (card) => String(card.id) === sourceId
+    );
+
+    const toIndex = cards.findIndex(
+      (card) => card.id === targetId
+    );
+
+    if (fromIndex < 0 || toIndex < 0) return;
+
+    const nextCards = [...cards];
+    const [movedCard] = nextCards.splice(fromIndex, 1);
+
+    nextCards.splice(toIndex, 0, movedCard);
+
+    saveCardOrder(nextCards);
+  }
   return (
     <div className="app">
-      {/* Subtle ambient lightning bolts filling open background space */}
       <div className="ambient-bolts" aria-hidden="true">
-        <BoltIcon className="ambient-bolt bolt-top-left" gradientId="bolt-grad-1" />
-        <BoltIcon className="ambient-bolt bolt-mid-right" gradientId="bolt-grad-2" />
-        <BoltIcon className="ambient-bolt bolt-bottom-left" gradientId="bolt-grad-3" />
+        <BoltIcon className="ambient-bolt bolt-top-left" gradientId="bolt-1" />
+        <BoltIcon className="ambient-bolt bolt-mid-right" gradientId="bolt-2" />
+        <BoltIcon className="ambient-bolt bolt-bottom-left" gradientId="bolt-3" />
       </div>
 
       <header className="header">
         <div className="logo">POKERMON</div>
+
         <div className="subtitle-row">
-          <BoltIcon className="inline-bolt" gradientId="bolt-grad-sub-l" />
+          <BoltIcon className="inline-bolt" gradientId="sub-l" />
           <span className="subtitle">THE DEGEN COLLECTION</span>
-          <BoltIcon className="inline-bolt" gradientId="bolt-grad-sub-r" />
+          <BoltIcon className="inline-bolt" gradientId="sub-r" />
         </div>
 
         {session && (
           <div className="admin-bar">
-            <button type="button" className="btn-cyan" onClick={openAddModal}>
+            <button
+              className="btn-cyan"
+              onClick={openAddModal}
+              disabled={savingOrder || savingCard}
+            >
               + Add Card
             </button>
-            <button type="button" className="btn-ghost" onClick={handleLogout}>
-              Log Out ({session.user.email})
+
+            <button
+              className="btn-cyan"
+              onClick={() => setManageMode(!manageMode)}
+            >
+              {manageMode ? "View Collection" : "Manage Cards"}
+            </button>
+
+            <button
+              className="btn-ghost"
+              onClick={handleLogout}
+            >
+              Log Out
             </button>
           </div>
         )}
@@ -326,148 +538,306 @@ function App() {
 
       <main>
         <section className="intro">
-          <h1>Collect. Discover. Degen.</h1>
+          <h1>Collect. Degen.</h1>
           <p>A collection of legendary Pokermon.</p>
         </section>
 
-        <div className="search">
-          <input
-            type="text"
-            placeholder="Search Pokermon..."
-            value={search}
-            onChange={(e) => handleSearchChange(e.target.value)}
-          />
-        </div>
-
-        <div className="bolt-divider" aria-hidden="true">
-          <span className="bolt-line" />
-          <BoltIcon className="divider-bolt" gradientId="bolt-grad-div" />
-          <span className="bolt-line" />
-        </div>
-
-        {!loadingCards && filteredCards.length > 0 && (
-          <div className="collection-meta">
-            <span>
-              Showing {startIndex + 1}–
-              {Math.min(startIndex + CARDS_PER_PAGE, filteredCards.length)} of{" "}
-              {filteredCards.length}
-            </span>
-            <span>
-              Page {safePage} of {totalPages}
-            </span>
-          </div>
+        {loadingCards && (
+          <div className="empty">Loading Pokermon...</div>
         )}
 
-        <section className="gallery">
-          {paginatedCards.map((card) => (
-            <div
-              className="card"
-              key={card.id ?? card.name}
-              onClick={() => setSelectedCard(card)}
-            >
-              <img src={card.image} alt={card.name} />
-              <h3>{card.name}</h3>
-              {card.rarity && card.rarity !== "Unassigned" && (
-                <span className="rarity-pill">{card.rarity}</span>
-              )}
-              {session && (
-                <button
-                  type="button"
-                  className="edit-btn"
-                  onClick={(e) => openEditModal(e, card)}
-                >
-                  Edit
-                </button>
-              )}
-            </div>
-          ))}
-        </section>
-
-        {!loadingCards && filteredCards.length > CARDS_PER_PAGE && (
-          <nav className="pagination" aria-label="Card pages">
-            <button
-              type="button"
-              className="page-btn"
-              disabled={safePage === 1}
-              onClick={() => goToPage(safePage - 1)}
-            >
-              ← Prev
-            </button>
-
-            <div className="page-numbers">
-              {Array.from({ length: totalPages }, (_, idx) => idx + 1).map(
-                (pageNum) => (
-                  <button
-                    key={pageNum}
-                    type="button"
-                    className={`page-btn ${pageNum === safePage ? "active" : ""}`}
-                    onClick={() => goToPage(pageNum)}
-                  >
-                    {pageNum}
-                  </button>
-                )
-              )}
-            </div>
-
-            <button
-              type="button"
-              className="page-btn"
-              disabled={safePage === totalPages}
-              onClick={() => goToPage(safePage + 1)}
-            >
-              Next →
-            </button>
-          </nav>
+        {manageError && (
+          <p className="form-error">{manageError}</p>
         )}
 
-        {selectedCard && (
-          <div
-            className="modal-overlay"
-            onClick={() => setSelectedCard(null)}
-          >
-            <div
-              className="modal-card"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                className="modal-close"
-                onClick={() => setSelectedCard(null)}
+        {session && manageMode ? (
+          <section>
+            <h2 style={{ color: "#e8a0ff", textAlign: "center" }}>
+              Manage Pokermon
+            </h2>
+
+            <p style={{ color: "#00eaff", textAlign: "center" }}>
+              Drag cards to reorder or use the arrow buttons.
+            </p>
+
+            <p style={{ textAlign: "center", color: "#c78aff" }}>
+              {cards.length} cards in collection
+            </p>
+
+            {savingOrder && (
+              <p style={{ textAlign: "center", color: "#00eaff" }}>
+                Saving changes...
+              </p>
+            )}
+
+            {cards.map((card, index) => (
+              <div
+                key={card.id}
+                draggable={!savingOrder && !savingCard}
+                onDragStart={(e) => handleDragStart(e, card.id)}
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={(e) => handleDrop(e, card.id)}
+                onDragEnd={() => setDraggedId(null)}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: "12px",
+                  padding: "12px",
+                  marginBottom: "12px",
+                  border: "1px solid #7136a0",
+                  borderRadius: "12px",
+                  background: "#21132e",
+                  opacity: draggedId === card.id ? 0.5 : 1,
+                  cursor: "grab",
+                }}
               >
-                ×
-              </button>
+                <span style={{ color: "#c78aff", fontSize: "20px" }}>
+                  ☰
+                </span>
 
-              <div className="modal-body">
-                <img src={selectedCard.image} alt={selectedCard.name} />
+                <span style={{ color: "#00eaff" }}>
+                  #{index + 1}
+                </span>
 
-                <div className="modal-info">
-                  <h2>{selectedCard.name}</h2>
+                <img
+                  src={card.image}
+                  alt={card.name}
+                  draggable={false}
+                  style={{
+                    width: "65px",
+                    height: "auto",
+                    borderRadius: "6px",
+                  }}
+                />
 
-                  {selectedCard.rarity && (
-                    <p className="modal-rarity">
-                      <strong>Rarity:</strong> {selectedCard.rarity}
-                    </p>
-                  )}
+                <div style={{ flex: 1, minWidth: "110px" }}>
+                  <strong style={{ color: "#e8a0ff" }}>
+                    {card.name}
+                  </strong>
 
-                  {selectedCard.summary && (
-                    <p className="card-summary">{selectedCard.summary}</p>
-                  )}
+                  <div
+                    style={{
+                      color: "#00eaff",
+                      fontSize: "12px",
+                      marginTop: "5px",
+                      overflowWrap: "anywhere",
+                    }}
+                  >
+                    {card.aliases || "No custom aliases"}
+                  </div>
+                </div>
+
+                <div
+                  style={{
+                    display: "flex",
+                    flexWrap: "wrap",
+                    gap: "6px",
+                  }}
+                >
+                  <button
+                    className="page-btn"
+                    disabled={index === 0 || savingOrder || savingCard}
+                    onClick={() => moveCard(card.id, -1)}
+                  >
+                    ↑
+                  </button>
+
+                  <button
+                    className="page-btn"
+                    disabled={
+                      index === cards.length - 1 ||
+                      savingOrder ||
+                      savingCard
+                    }
+                    onClick={() => moveCard(card.id, 1)}
+                  >
+                    ↓
+                  </button>
+
+                  <button
+                    className="page-btn"
+                    disabled={savingOrder || savingCard}
+                    onClick={() => moveToPosition(card.id)}
+                  >
+                    Move
+                  </button>
+
+                  <button
+                    className="btn-cyan"
+                    disabled={savingOrder || savingCard}
+                    onClick={(e) => openEditModal(e, card)}
+                  >
+                    Edit
+                  </button>
+
+                  <button
+                    className="btn-ghost"
+                    disabled={savingOrder || savingCard}
+                    onClick={() => handleDeleteCard(card)}
+                  >
+                    Delete
+                  </button>
                 </div>
               </div>
+            ))}
+          </section>
+        ) : (
+          <>
+            <div className="search">
+              <input
+                type="text"
+                placeholder="Search Pokermon..."
+                value={search}
+                onChange={(e) => handleSearchChange(e.target.value)}
+              />
             </div>
-          </div>
-        )}
 
-        {!loadingCards && cards.length === 0 && (
-          <div className="empty">
-            <BoltIcon className="empty-bolt" gradientId="bolt-grad-empty" />
-            <h2>THE COLLECTION AWAITS</h2>
-            <p>Your Pokermon will appear here.</p>
-            <span>🎴 💜 🎰</span>
-          </div>
+            <div className="bolt-divider">
+              <span className="bolt-line" />
+              <BoltIcon className="divider-bolt" gradientId="divider" />
+              <span className="bolt-line" />
+            </div>
+
+            {!loadingCards && filteredCards.length > 0 && (
+              <div className="collection-meta">
+                <span>
+                  Showing {startIndex + 1}–
+                  {Math.min(
+                    startIndex + CARDS_PER_PAGE,
+                    filteredCards.length
+                  )} of {filteredCards.length}
+                </span>
+
+                <span>
+                  Page {safePage} of {totalPages}
+                </span>
+              </div>
+            )}
+
+            <section className="gallery">
+              {paginatedCards.map((card) => (
+                <div
+                  className="card"
+                  key={card.id}
+                  onClick={() => setSelectedCard(card)}
+                >
+                  <img src={card.image} alt={card.name} />
+
+                  <h3>{card.name}</h3>
+
+                  {card.rarity && card.rarity !== "Unassigned" && (
+                    <span className="rarity-pill">
+                      {card.rarity}
+                    </span>
+                  )}
+
+                  {session && (
+                    <button
+                      className="edit-btn"
+                      onClick={(e) => openEditModal(e, card)}
+                    >
+                      Edit
+                    </button>
+                  )}
+                </div>
+              ))}
+            </section>
+
+            {!loadingCards && filteredCards.length === 0 && (
+              <div className="empty">
+                <BoltIcon className="empty-bolt" gradientId="empty" />
+                <h2>
+                  {search ? "NO MATCHES FOUND" : "THE COLLECTION AWAITS"}
+                </h2>
+              </div>
+            )}
+
+            {filteredCards.length > CARDS_PER_PAGE && (
+              <nav className="pagination">
+                <button
+                  className="page-btn"
+                  disabled={safePage === 1}
+                  onClick={() => goToPage(safePage - 1)}
+                >
+                  ← Prev
+                </button>
+
+                <div className="page-numbers">
+                  {Array.from(
+                    { length: totalPages },
+                    (_, i) => i + 1
+                  ).map((page) => (
+                    <button
+                      key={page}
+                      className={`page-btn ${
+                        page === safePage ? "active" : ""
+                      }`}
+                      onClick={() => goToPage(page)}
+                    >
+                      {page}
+                    </button>
+                  ))}
+                </div>
+
+                <button
+                  className="page-btn"
+                  disabled={safePage === totalPages}
+                  onClick={() => goToPage(safePage + 1)}
+                >
+                  Next →
+                </button>
+              </nav>
+            )}
+          </>
         )}
       </main>
 
-      {/* Admin Login Modal */}
+      {selectedCard && (
+        <div
+          className="modal-overlay"
+          onClick={() => setSelectedCard(null)}
+        >
+          <div
+            className="modal-card"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              className="btn-ghost"
+              onClick={() => setSelectedCard(null)}
+              style={{ alignSelf: "flex-end", marginBottom: "10px" }}
+            >
+              × Close
+            </button>
+
+            <div className="modal-body">
+              <img
+                src={selectedCard.image}
+                alt={selectedCard.name}
+                style={{ maxHeight: "78vh" }}
+              />
+
+              <div className="modal-info">
+                <h2>{selectedCard.name}</h2>
+
+                {selectedCard.rarity &&
+                  selectedCard.rarity !== "Unassigned" && (
+                    <p className="modal-rarity">
+                      {selectedCard.rarity}
+                    </p>
+                  )}
+
+                {selectedCard.summary && (
+                  <p className="card-summary">
+                    {selectedCard.summary}
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {showLoginModal && (
         <div
           className="modal-overlay"
@@ -476,35 +846,44 @@ function App() {
           <div
             className="modal-card"
             onClick={(e) => e.stopPropagation()}
+            style={{ height: "auto" }}
           >
             <button
-              className="modal-close"
+              className="btn-ghost"
               onClick={() => setShowLoginModal(false)}
             >
-              ×
+              × Close
             </button>
+
             <h2>Admin Login</h2>
+
             <form onSubmit={handleLogin}>
-              <div>
-                <label>Email</label>
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
-              </div>
-              <div>
-                <label>Password</label>
-                <input
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                />
-              </div>
-              {authError && <p className="form-error">{authError}</p>}
-              <button type="submit" className="btn-cyan" disabled={authLoading}>
+              <label>Email</label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+
+              <label>Password</label>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+
+              {authError && (
+                <p className="form-error">{authError}</p>
+              )}
+
+              <button
+                type="submit"
+                className="btn-cyan"
+                disabled={authLoading}
+                style={{ marginTop: "12px" }}
+              >
                 {authLoading ? "Signing in..." : "Sign In"}
               </button>
             </form>
@@ -512,26 +891,41 @@ function App() {
         </div>
       )}
 
-      {/* Add / Edit Card Modal */}
       {showFormModal && session && (
         <div
           className="modal-overlay"
-          onClick={() => setShowFormModal(false)}
+          onClick={() => {
+            if (!savingCard) setShowFormModal(false);
+          }}
         >
           <div
             className="modal-card"
             onClick={(e) => e.stopPropagation()}
+            style={{
+              height: "auto",
+              justifyContent: "flex-start",
+            }}
           >
             <button
-              className="modal-close"
+              className="btn-ghost"
+              disabled={savingCard}
               onClick={() => setShowFormModal(false)}
             >
-              ×
+              × Close
             </button>
-            <h2>{editingCard ? `Edit ${editingCard.name}` : "Add New Pokermon"}</h2>
-            <form onSubmit={handleSaveCard}>
+
+            <h2>
+              {editingCard
+                ? `Edit ${editingCard.name}`
+                : "Add New Pokermon"}
+            </h2>
+
+            <form
+              onSubmit={handleSaveCard}
+              style={{ display: "grid", gap: "12px" }}
+            >
               <div>
-                <label>Name</label>
+                <label>Card Name</label>
                 <input
                   type="text"
                   value={formName}
@@ -539,6 +933,7 @@ function App() {
                   required
                 />
               </div>
+
               <div>
                 <label>Rarity</label>
                 <input
@@ -547,6 +942,31 @@ function App() {
                   onChange={(e) => setFormRarity(e.target.value)}
                 />
               </div>
+
+              <div>
+                <label style={{ color: "#00eaff" }}>
+                  Telegram Trigger Names / Aliases
+                </label>
+
+                <input
+                  type="text"
+                  value={formAliases}
+                  placeholder="name, nickname, username"
+                  onChange={(e) => setFormAliases(e.target.value)}
+                />
+
+                <p
+                  style={{
+                    fontSize: "11px",
+                    color: "#00eaff",
+                    margin: "5px 0",
+                  }}
+                >
+                  Separate each trigger with a comma.
+                  The card name is already a trigger.
+                </p>
+              </div>
+
               <div>
                 <label>Image Path or URL</label>
                 <input
@@ -555,24 +975,36 @@ function App() {
                   onChange={(e) => setFormImage(e.target.value)}
                 />
               </div>
+
               <div>
-                <label>Or Upload Image (card-images bucket)</label>
+                <label>Or Upload Image</label>
                 <input
                   type="file"
                   accept="image/*"
-                  onChange={(e) => setImageFile(e.target.files?.[0] || null)}
+                  onChange={(e) =>
+                    setImageFile(e.target.files?.[0] || null)
+                  }
                 />
               </div>
+
               <div>
-                <label>Summary</label>
+                <label>Card Summary</label>
                 <textarea
                   rows="4"
                   value={formSummary}
                   onChange={(e) => setFormSummary(e.target.value)}
                 />
               </div>
-              {formError && <p className="form-error">{formError}</p>}
-              <button type="submit" className="btn-cyan" disabled={savingCard}>
+
+              {formError && (
+                <p className="form-error">{formError}</p>
+              )}
+
+              <button
+                type="submit"
+                className="btn-cyan"
+                disabled={savingCard || savingOrder}
+              >
                 {savingCard
                   ? "Saving..."
                   : editingCard
@@ -586,12 +1018,12 @@ function App() {
 
       <footer>
         <span>POKERMON © 2026 · MADE BY PICAITCHU</span>
+
         {!session && (
           <button
-            type="button"
             className="stealth-admin-btn"
             onClick={() => setShowLoginModal(true)}
-            title="Admin Access (Ctrl+Shift+A)"
+            title="Admin Access"
           >
             🔒
           </button>
