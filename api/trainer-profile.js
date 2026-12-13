@@ -14,9 +14,9 @@ export default async function handler(req, res) {
 
   try {
     user = verifyTelegramUser(req.body?.initData);
-  } catch {
+   } catch (error) {
     return res.status(401).json({
-      error: "Please reopen Pokermon through Telegram."
+      error: error.message
     });
   }
 
