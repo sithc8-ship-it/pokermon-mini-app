@@ -92,6 +92,11 @@ const MOVE_EFFECTS = {
       ["chance", "Activation Chance (%)", 0.1, 0, 100, true],
     ],
   },
+  // POKERMON BURN: editor option
+  burn: {
+    label: "Burn Opponent (4 damage × 2 turns)",
+    fields: [["chance", "Activation Chance (%)", 0.35, 0, 100, true]],
+  },
   add_debt: {
     label: "Add Debt Counter",
     fields: [],
