@@ -1,3 +1,4 @@
+import CompanionPetRoom from "./CompanionPetRoom.jsx";
 import { useState, useEffect } from "react";
 import { supabase } from "./supabaseClient";
 import "./App.css";
@@ -578,6 +579,7 @@ const payload = {
         <section className="intro">
           <h1>Collect. Degen.</h1>
           <p>A collection of legendary Pokermon.</p>
+          <a className="pcroom-gallery-link" href="/?room=companions">♡ My Companion</a>
         </section>
 
         {loadingCards && (
@@ -1074,4 +1076,8 @@ const payload = {
   );
 }
 
-export default App;
+// POKERMON MINI APP PET ROOM V1
+export default function PokermonApp() {
+  if (new URLSearchParams(window.location.search).get("room") === "companions") return <CompanionPetRoom />;
+  return <App />;
+}

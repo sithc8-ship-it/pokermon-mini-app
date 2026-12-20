@@ -1,0 +1,123 @@
+.pcroom { margin:0; min-height:100vh; width:100%; color:#fdf4ff; background:radial-gradient(ellipse at 50% -20%,#482561 0,#231333 42%,#140d20 75%); font-family:system-ui,-apple-system,Segoe UI,sans-serif; color-scheme:dark; padding:0 0 max(24px,env(safe-area-inset-bottom)); }
+.pcroom *{box-sizing:border-box}
+.pcroom .pcroom-inner{max-width:640px;margin:0 auto;padding:0 clamp(14px,4vw,28px)}
+.pcroom .pcroom-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:15px 0;border-bottom:1px solid #b58add33;gap:5px;font-size:11px;font-weight:750;letter-spacing:.11em;color:#d6b5ee}
+.pcroom .pcroom-top a{color:#a2f2e4;text-decoration:none;letter-spacing:0;font-size:13px;text-align:left}
+.pcroom .pcroom-top i{text-align:right;color:#ffbcde;font-style:normal}
+.pcroom .pcroom-header{text-align:left;padding:20px 0 13px}
+.pcroom h1,.pcroom h2,.pcroom p{margin:0}
+.pcroom .pcroom-kicker{font-size:10px;letter-spacing:.16em;font-weight:850;color:#f0a7da}
+.pcroom h1{font-size:clamp(31px,8vw,50px);letter-spacing:-.06em;line-height:1.01;margin:5px 0 6px}
+.pcroom .pcroom-header p{font-size:13px;color:#d7c1e7}
+.pcroom .pcroom-demo{border:1px dashed #bc94e477;color:#efd7ff;background:#361f4a;border-radius:10px;padding:7px 10px;margin:0 0 12px;font-size:11px;line-height:1.3}
+.pcroom .pcroom-name{display:flex;align-items:end;justify-content:space-between;padding:4px 1px 8px;gap:10px}
+.pcroom .pcroom-name h2{font-size:22px;letter-spacing:-.035em;line-height:1.16}
+.pcroom .pcroom-name .pcroom-kicker{font-size:9px;color:#abf3e5;letter-spacing:.10em;margin-bottom:3px}
+.pcroom select{background:#342144;color:#fff;border:1px solid #8a63a0;border-radius:9px;padding:6px 8px;max-width:46%;font-size:12px}
+.pcroom .pcroom-stage{height:clamp(231px,57vw,360px);max-height:42svh;min-height:228px;isolation:isolate;position:relative;display:block;overflow:hidden;border-radius:21px;border:1px solid #c397dd88;background:radial-gradient(ellipse at 50% 38%,#9965b280 0,#503b7480 41%,transparent 73%),linear-gradient(#38244f 0 58%,#312343 59%,#21142f 100%);box-shadow:inset 0 -8px 40px #210d34b0,0 12px 30px #1209228c}
+.pcroom .pcroom-stage::before{content:"";position:absolute;z-index:-1;inset:58% -20% -45%;transform:perspective(220px) rotateX(30deg);transform-origin:top center;background:repeating-linear-gradient(90deg,transparent 0 56px,#b68bd116 57px 58px),repeating-linear-gradient(0deg,transparent 0 38px,#b68bd122 39px 40px)}
+.pcroom .pcroom-rom-line,.pcroom .pcroom-room-line{position:absolute;z-index:-1;top:58%;width:100%;height:5px;background:#bf8fce66}
+.pcroom .pcroom-window{position:absolute;z-index:-1;left:8%;top:9%;width:22%;height:45%;overflow:hidden;background:linear-gradient(#31294f,#785c94);border:3px solid #9f78b4;border-radius:48% 48% 13% 13%;box-shadow:inset 0 -4px 0 #2c214a;display:flex;align-items:center;justify-content:space-evenly;color:#ffe3b4;font-size:clamp(10px,3vw,18px)}
+.pcroom .pcroom-window::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 48%,#a17fb5 48% 52%,transparent 52%),linear-gradient(transparent 66%,#a17fb5 66% 70%,transparent 70%);opacity:.65}
+.pcroom .pcroom-window span:nth-child(2){transform:translateY(-18px) scale(.75)}
+.pcroom .pcroom-shelf{position:absolute;z-index:-1;right:8%;top:27%;border-bottom:5px solid #ba8bc2;min-width:20%;display:flex;justify-content:space-around;gap:6px;color:#fbc8ec;font-size:clamp(11px,3vw,20px)}
+.pcroom .pcroom-shelf span:nth-child(2){color:#bdf0c4}
+.pcroom .pcroom-shelf span:nth-child(3){color:#ffda88}
+.pcroom .pcroom-lamp{position:absolute;z-index:-1;right:13%;top:45%;height:30%;width:3px;background:#d4a6b6}
+.pcroom .pcroom-lamp::before{content:"";position:absolute;left:-17px;top:-10px;width:38px;height:24px;background:#f2a5cc;border-radius:40% 40% 14% 14%;box-shadow:0 0 35px #f698ba77}
+.pcroom .pcroom-rug{position:absolute;z-index:-1;bottom:8%;left:16%;width:68%;height:31%;border:2px solid #ba8fc772;background:radial-gradient(ellipse,#c47bbb57,#8953ac59 80%);border-radius:50%;transform:perspective(220px) rotateX(27deg);box-shadow:inset 0 0 0 7px #30214044}
+.pcroom .pcroom-pet-shadow{position:absolute;left:26%;bottom:19%;width:48%;height:9%;border-radius:50%;background:#150d2488;filter:blur(5px)}
+.pcroom button{font-family:inherit;cursor:pointer}
+.pcroom button:focus-visible,.pcroom a:focus-visible,.pcroom select:focus-visible{outline:3px solid #a6ffed;outline-offset:3px}
+.pcroom .pcroom-touch{position:absolute;z-index:1;left:15%;right:15%;top:5%;bottom:12%;background:none;border:none;padding:0;touch-action:pan-y;display:flex;align-items:end;justify-content:center}
+.pcroom .pcroom-touch:disabled{cursor:default}
+.pcroom .pcroom-pet{display:block;width:auto;height:auto;max-width:100%;max-height:95%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 9px 12px #180927a8);transform-origin:50% 92%;animation:pcroom-idle 2800ms ease-in-out infinite}
+.pcroom .pcroom-sprite-fallback{font-size:88px;color:#d28df7;align-self:center;text-shadow:0 0 28px #c98bff}
+.pcroom .pcroom-toy,.pcroom .pcroom-bowl{z-index:2;position:absolute;bottom:14%;display:grid;place-items:center}
+.pcroom .pcroom-toy{right:11%;background:none;border:0;padding:8px;line-height:1;overflow:visible}
+.pcroom .pcroom-toy span{display:block;border-radius:50%;width:28px;height:28px;background:radial-gradient(circle at 35% 24%,#e6ffae,#75dac8);border:2px solid #211c4b;color:#553f9c;line-height:23px;text-align:center;box-shadow:0 5px 8px #100b2499}
+.pcroom .pcroom-bowl{left:11%;color:#ffe0a3;background:#bb72b2;border:2px solid #5d335a;width:38px;height:16px;border-radius:5px 5px 13px 13px;font-size:11px;pointer-events:none}
+.pcroom .pcroom-stage-note{position:absolute;z-index:3;bottom:3%;left:0;right:0;text-align:center;font-size:9px;letter-spacing:.08em;color:#efc9f7;pointer-events:none}
+.pcroom .pcroom-fx{position:absolute;z-index:4;left:61%;top:27%;font-size:43px;font-weight:900;line-height:1;pointer-events:none;color:#ff9fd3;text-shadow:0 0 14px #e15bb475;animation:pcroom-fx 1.55s ease-out both}
+.pcroom .pcroom-fx-feed{color:#ffe08c;left:28%}
+.pcroom .pcroom-fx-train,.pcroom .pcroom-fx-play{color:#a0ffe0}
+.pcroom .pcroom-fx-rest{color:#b6bcff;font-size:28px;animation-duration:3s}
+.pcroom .pcroom-night{background:radial-gradient(ellipse at 50% 38%,#685799 0,#241d4b 53%,#16132e 100%)}
+.pcroom .pcroom-response{display:block;text-align:center;min-height:40px;margin:8px 0 7px;padding:5px 12px;color:#ecd6f9;font-size:13px;line-height:1.3}
+.pcroom .pcroom-meter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pcroom .pcroom-meter,.pcroom .pcroom-progress>div{min-width:0;padding:7px 9px;border:1px solid #a67cce55;border-radius:10px;background:#2e1e3b}
+.pcroom .pcroom-meter>div,.pcroom .pcroom-progress>div{display:flex;justify-content:space-between;gap:3px;font-size:11px;line-height:1.35;white-space:nowrap}
+.pcroom .pcroom-meter span,.pcroom .pcroom-progress span{color:#f3dcff}
+.pcroom .pcroom-meter progress{display:block;width:100%;height:5px;margin-top:5px;appearance:none;border:0;border-radius:8px;background:#50355e;accent-color:var(--meter)}
+.pcroom .pcroom-meter progress::-webkit-progress-bar{background:#50355e;border-radius:8px}
+.pcroom .pcroom-meter progress::-webkit-progress-value{background:var(--meter);border-radius:8px}
+.pcroom .pcroom-meter progress::-moz-progress-bar{background:var(--meter);border-radius:8px}
+.pcroom .pcroom-actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0 10px}
+.pcroom .pcroom-care{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px 8px;min-height:55px;border-radius:11px;border:1px solid #e8c5fd7e;background:var(--button,#a377d8);color:#291834;font-weight:850;font-size:11px;box-shadow:0 2px 0 #1e112c}
+.pcroom .pcroom-care.rose{--button:#f2a6d7}.pcroom .pcroom-care.peach{--button:#ffcb9b}.pcroom .pcroom-care.mint{--button:#9ae8d8}.pcroom .pcroom-care.violet{--button:#ce9efa}.pcroom .pcroom-care.blue{--button:#aebeef}
+.pcroom .pcroom-care:hover:not(:disabled){filter:brightness(1.09)}
+.pcroom .pcroom-care:active:not(:disabled){transform:translateY(2px)}
+.pcroom .pcroom-care:disabled{opacity:.55;cursor:default}
+.pcroom .pcroom-care-icon{font-size:20px;line-height:1.15}
+.pcroom .pcroom-progress{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pcroom .pcroom-progress>div{white-space:normal;align-items:center;font-size:10px}
+.pcroom .pcroom-progress strong{white-space:nowrap}
+.pcroom .pcroom-foot{margin-top:10px;text-align:center;color:#c2a9d8;font-size:10px;line-height:1.4}
+.pcroom .pcroom-empty{background:#34234a88;border:1px solid #a675be77;border-radius:19px;text-align:center;padding:26px 18px;margin-top:10px}
+.pcroom .pcroom-empty h2{margin:8px 0;font-size:20px}
+.pcroom .pcroom-empty p{max-width:35em;margin:0 auto;color:#ead6f5;font-size:13px}
+.pcroom .pcroom-empty-icon{font-size:40px;color:#ca9eff}
+.pcroom .pcroom-empty button{padding:9px 16px;margin-top:16px;border:0;border-radius:9px;background:#e4b0ff;color:#2a1640;font-weight:800}
+.pcroom .pcroom-error{margin:7px 0;padding:7px 10px;background:#71445c;color:#fff;border-radius:8px;font-size:12px;line-height:1.35}
+.pcroom .pcroom-pet.pcroom-action-pet{animation:pcroom-wiggle 1.2s ease-in-out both}
+.pcroom .pcroom-pet.pcroom-action-feed{animation:pcroom-chomp 1.4s ease both}
+.pcroom .pcroom-pet.pcroom-action-play,.pcroom .pcroom-pet.pcroom-action-train{animation:pcroom-hop 1.5s ease both}
+.pcroom .pcroom-pet.pcroom-action-rest{animation:pcroom-sleep 3.25s ease both}
+.pcroom .pcroom-toy-flight{animation:pcroom-fetch 1.15s ease both}
+@keyframes pcroom-idle{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.012,.994)}}
+@keyframes pcroom-wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg) scale(1.036)}50%{transform:rotate(7deg) scale(1.046)}75%{transform:rotate(-4deg)}}
+@keyframes pcroom-chomp{0%,100%{transform:none}20%,44%,68%{transform:translateY(6px) scale(1.035,.96)}32%,56%,80%{transform:translateY(-5px)}}
+@keyframes pcroom-hop{0%,100%{transform:none}17%{transform:scale(1.07,.91)}37%{transform:translateY(-38px) rotate(-8deg)}58%{transform:scale(1.06,.91)}77%{transform:translateY(-12px) rotate(3deg)}}
+@keyframes pcroom-sleep{0%,100%{transform:none}30%,82%{transform:translateY(9px) rotate(-9deg) scale(.97,.94)}}
+@keyframes pcroom-fetch{0%,100%{transform:none}40%{transform:translate(-140px,-83px) rotate(246deg)}73%{transform:translate(-48px,-12px) rotate(415deg)}}
+@keyframes pcroom-fx{0%{opacity:0;transform:translateY(5px) scale(.55)}20%{opacity:1;transform:translateY(-6px) scale(1.07)}68%{opacity:.8}100%{opacity:0;transform:translateY(-58px) scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.pcroom .pcroom-pet,.pcroom .pcroom-fx,.pcroom .pcroom-toy-flight{animation:none!important}}
+@media(max-width:360px){.pcroom .pcroom-inner{padding:0 10px}.pcroom .pcroom-meter>div,.pcroom .pcroom-progress>div{font-size:9px}.pcroom .pcroom-meter{padding:6px}.pcroom .pcroom-care{min-height:46px;padding:4px 2px 6px}}
+.pcroom-gallery-link{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;background:#291b3c;color:#b1f5e9;border:1px solid #b882e4;border-radius:999px;padding:.55rem 1rem;margin:.75rem 0 .1rem;text-decoration:none;font-size:13px;font-weight:800}
+.pcroom-gallery-link:hover,.pcroom-gallery-link:focus-visible{background:#442861;color:white}
+
+/* Direct room interactions, not just the care toolbar. */
+.pcroom .pcroom-touch { touch-action:none; }
+.pcroom .pcroom-stage-feed .pcroom-touch,
+.pcroom .pcroom-stage-play .pcroom-touch,
+.pcroom .pcroom-stage-train .pcroom-touch,
+.pcroom .pcroom-stage-rest .pcroom-touch { pointer-events:none; }
+.pcroom .pcroom-stage-note { padding:4px 8px; bottom:2.6%; left:6%; right:6%; font-size:10px; letter-spacing:.015em; line-height:1.2; text-shadow:0 1px 5px #200f2d; }
+.pcroom .pcroom-room-lamp { position:absolute;z-index:3;right:6%;top:40%;width:15%;height:31%;padding:0;border:0;background:none;display:flex;align-items:start;justify-content:center;color:#583363;touch-action:manipulation; }
+.pcroom .pcroom-room-lamp::after { content:"";width:3px;height:58%;background:#d4a6b6;position:absolute;top:25px;left:50%;transform:translateX(-50%);z-index:-1; }
+.pcroom .pcroom-room-lamp span { display:grid;place-items:center;line-height:1;width:35px;height:24px;border-radius:52% 52% 16% 16%;font-size:16px;background:#ffb3ce;box-shadow:0 0 28px #fbafd680; }
+.pcroom .pcroom-night .pcroom-room-lamp span { background:#8884c5;color:#2f2852;box-shadow:none; }
+.pcroom .pcroom-stage .pcroom-pet.pcroom-rubbing {animation:pcroom-scritch 370ms ease-in-out infinite}
+.pcroom .pcroom-rub { position:absolute; z-index:4; left:50%; top:14%; transform:translateX(-50%); color:#ffe5fa; gap:4px; align-items:center; display:flex; pointer-events:none; background:#301b476f;border:1px solid #f3b1df66;border-radius:999px;padding:3px 6px;}
+.pcroom .pcroom-rub>span:nth-child(2){display:block;width:50px;height:5px;background:#603351;border-radius:8px;overflow:hidden}
+.pcroom .pcroom-rub i {display:block;height:100%;border-radius:8px;background:#ff92d2}
+.pcroom .pcroom-drop-ring { position:absolute;z-index:3;transform:translate(-50%,-50%);width:45px;height:45px;border-radius:50%;border:2px dashed #fff2a7;background:#fcbd6b5c;box-shadow:0 0 13px #ffd38e80;display:grid;place-items:center;font-size:18px;color:#fff3bf;pointer-events:none }
+.pcroom .pcroom-draggable, .pcroom .pcroom-drill-marker { position:absolute;z-index:5;transform:translate(-50%,-50%);width:46px;height:46px;display:grid;place-items:center;padding:0;border-radius:50%;color:#fff8ed;touch-action:none; }
+.pcroom .pcroom-draggable {border:0;background:transparent;text-shadow:0 0 6px #160a2a;cursor:grab}
+.pcroom .pcroom-draggable span {display:grid;place-items:center;font-size:22px;width:33px;height:33px;border:2px solid #37244f;border-radius:44%;background:#ce78b5;box-shadow:0 4px 8px #160a3188;line-height:1;pointer-events:none;}
+.pcroom .pcroom-draggable-play span{border-radius:50%;background:radial-gradient(circle at 35% 23%,#efffc2,#6edccb);color:#553f9c}
+.pcroom .pcroom-draggable-rest span{border-radius:7px;width:46px;background:#a7a4f2; color:#66569e; transform:rotate(-13deg)}
+.pcroom .pcroom-draggable.pcroom-prop-ready span{outline:2px solid #ffe8ab;outline-offset:2px}
+.pcroom .pcroom-draggable.pcroom-grabbing {z-index:8;cursor:grabbing;filter:drop-shadow(0 2px 7px #fff4bbb0)}
+.pcroom .pcroom-draggable:disabled{opacity:.65;cursor:default}
+.pcroom .pcroom-drill-marker {background:#4a306acc;border:1px solid #b18ce0;color:#c5b1eb;font-size:23px;touch-action:manipulation;}
+.pcroom .pcroom-drill-marker.pcroom-marker-lit{background:#9064bf;border:2px solid #fff0a8;color:#fff2ba;box-shadow:0 0 19px #ffe5a17d;}
+.pcroom .pcroom-flight-ball {display:grid;place-items:center;width:29px;height:29px;border-radius:50%;border:2px solid #322448;position:absolute;z-index:7;pointer-events:none;transform:translate(-50%,-50%);background:#a8f5d2;color:#58417d;animation:pcroom-track-ball 970ms cubic-bezier(.45,.15,.45,.99) both}
+.pcroom .pcroom-fetching .pcroom-touch {animation:pcroom-chase 970ms ease both}
+.pcroom .pcroom-gesture-help{display:flex;gap:8px;justify-content:center;align-items:center;margin:6px 0;color:#ffe8bc;font-size:12px}
+.pcroom .pcroom-gesture-help button{font-size:11px;padding:5px 8px;min-height:29px;background:#4d3265;color:#fff0fa;border:1px solid #b282cf80;border-radius:999px}
+.pcroom .pcroom-care[aria-pressed="true"]{outline:2px solid #fff2ae;outline-offset:2px}
+@keyframes pcroom-scritch{0%,100%{transform:rotate(-4deg) scale(1.043,.97)}50%{transform:rotate(4deg) scale(1.029,1.025)}}
+@keyframes pcroom-track-ball{0%,100%{left:81%;top:75%}28%{left:var(--tx);top:calc(var(--ty) - 12%)}52%{left:var(--tx);top:var(--ty)}74%{left:69%;top:70%}}
+@keyframes pcroom-chase{0%,100%{transform:none}34%{transform:translate(var(--chase),-12px) rotate(-8deg)}61%{transform:translate(var(--chase),0) rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){.pcroom .pcroom-fetching .pcroom-touch,.pcroom .pcroom-stage .pcroom-rubbing{animation:none!important}.pcroom .pcroom-flight-ball{animation:none;left:var(--tx);top:var(--ty)}}
